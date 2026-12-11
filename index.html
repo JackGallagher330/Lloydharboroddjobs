@@ -55,7 +55,7 @@
         </div>
     </section>
 
-    <!-- Services Grid -->
+    <!-- Services Grid (NO Gutter Cleaning, NO Heavy Lifting/Moving) -->
     <section id="services" class="max-w-5xl mx-auto px-4 py-10">
         <div class="text-center mb-10">
             <h3 class="text-2xl font-bold text-slate-950">How I Can Help You</h3>
@@ -71,10 +71,10 @@
             </div>
             <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
                 <div class="bg-emerald-50 text-emerald-600 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
-                    <i data-lucide="truck" class="w-6 h-6"></i>
+                    <i data-lucide="trees" class="w-6 h-6"></i>
                 </div>
-                <h4 class="font-bold text-lg mb-2">Hauling & Yard Cleanup</h4>
-                <p class="text-slate-600 text-sm">Bagging yard waste, hauling branches, stacking firewood, and outdoor tidying.</p>
+                <h4 class="font-bold text-lg mb-2">Yard Cleanup & Firewood</h4>
+                <p class="text-slate-600 text-sm">Bagging yard waste, clearing branches, stacking firewood, and outdoor tidying.</p>
             </div>
             <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
                 <div class="bg-emerald-50 text-emerald-600 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
@@ -123,15 +123,14 @@
                     </h4>
                     
                     <div class="space-y-3">
-                        <label class="block text-sm font-semibold text-slate-700 mb-1">Select Available Date:</label>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Select Available Date (Through March 2027):</label>
                         <select id="date-select" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
-                            <!-- Populated through March 2027 -->
                         </select>
-                        <p class="text-xs text-slate-500">Showing available Mondays, Thursdays, and Fridays through March 2027.</p>
+                        <p class="text-xs text-slate-500">All Mondays, Thursdays, and Fridays available through March 31, 2027.</p>
                     </div>
 
                     <div class="mt-6">
-                        <label class="block text-sm font-semibold text-slate-700 mb-2">Select Start Time (All jobs end by 6:00 PM):</label>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Select Start Time (No jobs after 6:00 PM):</label>
                         <div class="grid grid-cols-2 gap-2" id="time-slots">
                             <button type="button" class="time-btn border-2 border-emerald-600 bg-emerald-50 text-emerald-950 font-bold py-3 px-3 rounded-xl text-center text-sm transition" data-time="4:30 PM">
                                 4:30 PM <span class="block text-[10px] text-emerald-700 font-normal">90 min window</span>
@@ -153,7 +152,7 @@
                             <i data-lucide="info" class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5"></i>
                             <div>
                                 <p class="font-bold">Lloyd Harbor Area Only</p>
-                                <p class="text-emerald-800 text-xs mt-0.5">Serving Lloyd Harbor and surrounding Huntington North Shore properties. No jobs after 6:00 PM.</p>
+                                <p class="text-emerald-800 text-xs mt-0.5">Serving Lloyd Harbor properties. All work finishes by 6:00 PM sharp.</p>
                             </div>
                         </div>
                     </div>
@@ -191,7 +190,7 @@
                             <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5"></i>
                             <div>
                                 <p class="text-xs font-bold text-slate-900">Selected Reservation:</p>
-                                <p id="summary-text" class="text-sm text-emerald-700 font-semibold mt-0.5">Monday, Dec 14 at 4:30 PM</p>
+                                <p id="summary-text" class="text-sm text-emerald-700 font-semibold mt-0.5"></p>
                             </div>
                         </div>
 
@@ -202,17 +201,19 @@
                 </div>
             </div>
 
-            <!-- Saved Requests (Cancel / Remove Option) -->
-            <div id="my-requests-section" class="mt-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 hidden">
+            <!-- Saved Reservations Section (Delete / Cancel Any Reservation) -->
+            <div id="my-requests-section" class="mt-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
                 <div class="flex items-center justify-between mb-4">
                     <div>
                         <h4 class="font-bold text-slate-900 flex items-center gap-2">
-                            <i data-lucide="clipboard-list" class="w-5 h-5 text-emerald-600"></i> Your Submitted Requests
+                            <i data-lucide="clipboard-list" class="w-5 h-5 text-emerald-600"></i> Your Scheduled Reservations
                         </h4>
-                        <p class="text-xs text-slate-500 mt-0.5">Need to cancel or change plans? Remove a request below to notify us.</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Need to cancel? Delete any reservation below and an automatic cancellation alert will be sent.</p>
                     </div>
                 </div>
-                <div id="requests-list" class="space-y-3"></div>
+                <div id="requests-list" class="space-y-3">
+                    <p class="text-sm text-slate-400 italic">No reservations submitted on this device yet.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -223,14 +224,17 @@
             <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
                 <i data-lucide="check" class="w-8 h-8"></i>
             </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">Request Sent!</h3>
-            <p class="text-slate-600 text-sm mb-6">Your job request for <span id="modal-date-time" class="font-bold text-emerald-700"></span> has been emailed to the owner.</p>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Reservation Sent!</h3>
+            <p class="text-slate-600 text-sm mb-6">Your job request for <span id="modal-date-time" class="font-bold text-emerald-700"></span> has been recorded.</p>
             
-            <div class="space-y-2 mb-6">
+            <div class="space-y-2">
                 <a id="text-link" href="#" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm inline-flex items-center justify-center gap-2 transition">
-                    <i data-lucide="message-square" class="w-4 h-4"></i> Also Send via Text Message
+                    <i data-lucide="message-square" class="w-4 h-4"></i> Send via Text Message
                 </a>
-                <button onclick="closeModal()" class="w-full border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+                <button type="button" id="modal-delete-btn" class="w-full bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-semibold py-2.5 px-4 rounded-xl text-sm inline-flex items-center justify-center gap-2 transition">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i> Delete This Reservation
+                </button>
+                <button type="button" onclick="closeModal()" class="w-full border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold py-2.5 px-4 rounded-xl text-sm transition">
                     Done
                 </button>
             </div>
@@ -252,45 +256,48 @@
     </footer>
 
     <script>
-        // PASTE YOUR FORMSPREE URL INSIDE THE QUOTES BELOW:
+        // STEP FOR OWNER EMAILS: Paste your Formspree URL inside the quotes below (e.g. "https://formspree.io/f/abcd1234")
         const FORMSPREE_ENDPOINT = "YOUR_FORMSPREE_ENDPOINT_HERE";
 
         lucide.createIcons();
 
         const dateSelect = document.getElementById('date-select');
         const summaryText = document.getElementById('summary-text');
-        const STORAGE_KEY = 'lh_odd_jobs_requests';
+        const STORAGE_KEY = 'lh_odd_jobs_reservations_v2';
         let selectedTime = "4:30 PM";
+        let latestCreatedId = null;
 
+        // Generate all Mondays (1), Thursdays (4), and Fridays (5) from today through March 31, 2027
         function populateDates() {
-            const daysToInclude = [1, 4, 5]; // Monday, Thursday, Friday
-            const options = [];
-            let current = new Date();
-            current.setHours(0, 0, 0, 0);
+            const daysToInclude = [1, 4, 5];
+            let cursor = new Date();
+            cursor.setHours(0, 0, 0, 0);
             const endDate = new Date(2027, 2, 31); // March 31, 2027
-            
-            let cursor = new Date(current);
+
+            dateSelect.innerHTML = '';
+            let count = 0;
+
             while (cursor <= endDate) {
                 if (daysToInclude.includes(cursor.getDay())) {
-                    const formattedValue = cursor.toISOString().split('T')[0];
+                    const yyyy = cursor.getFullYear();
+                    const mm = String(cursor.getMonth() + 1).padStart(2, '0');
+                    const dd = String(cursor.getDate()).padStart(2, '0');
                     const label = cursor.toLocaleDateString('en-US', {
                         weekday: 'long',
                         month: 'short',
                         day: 'numeric',
                         year: 'numeric'
                     });
-                    options.push({ value: formattedValue, label: label });
+
+                    const el = document.createElement('option');
+                    el.value = `${yyyy}-${mm}-${dd}`;
+                    el.textContent = label;
+                    if (count === 0) el.selected = true;
+                    dateSelect.appendChild(el);
+                    count++;
                 }
                 cursor.setDate(cursor.getDate() + 1);
             }
-
-            options.forEach((opt, idx) => {
-                const el = document.createElement('option');
-                el.value = opt.value;
-                el.textContent = opt.label;
-                if (idx === 0) el.selected = true;
-                dateSelect.appendChild(el);
-            });
             updateSummary();
         }
 
@@ -327,7 +334,6 @@
 
         dateSelect.addEventListener('change', updateSummary);
 
-        // Save and render customer requests so they can remove/cancel them
         function getSavedRequests() {
             try {
                 return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
@@ -341,19 +347,21 @@
             renderRequests();
         }
 
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str || '';
+            return div.innerHTML;
+        }
+
         function renderRequests() {
             const list = getSavedRequests();
-            const section = document.getElementById('my-requests-section');
             const container = document.getElementById('requests-list');
+            container.innerHTML = '';
 
             if (list.length === 0) {
-                section.classList.add('hidden');
-                container.innerHTML = '';
+                container.innerHTML = '<p class="text-sm text-slate-400 italic">No reservations submitted on this device yet.</p>';
                 return;
             }
-
-            section.classList.remove('hidden');
-            container.innerHTML = '';
 
             list.forEach((req) => {
                 const card = document.createElement('div');
@@ -369,7 +377,7 @@
                 const removeBtn = document.createElement('button');
                 removeBtn.type = 'button';
                 removeBtn.className = 'self-start sm:self-center bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-semibold text-xs px-3 py-2 rounded-lg transition inline-flex items-center gap-1.5 flex-shrink-0';
-                removeBtn.innerHTML = '<i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Remove Request';
+                removeBtn.innerHTML = '<i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete Reservation';
                 removeBtn.addEventListener('click', () => removeRequest(req.id));
 
                 card.appendChild(info);
@@ -378,12 +386,6 @@
             });
 
             lucide.createIcons();
-        }
-
-        function escapeHtml(str) {
-            const div = document.createElement('div');
-            div.textContent = str || '';
-            return div.innerHTML;
         }
 
         async function sendEmailNotification(payload) {
@@ -413,8 +415,8 @@
 
             if (target) {
                 await sendEmailNotification({
-                    _subject: `CANCELED Odd Job: ${target.date} at ${target.time}`,
-                    status: "CANCELED / REMOVED BY CLIENT",
+                    _subject: `DELETED Reservation: ${target.date} at ${target.time}`,
+                    status: "DELETED / CANCELED BY CLIENT",
                     date: target.date,
                     time: target.time,
                     name: target.name,
@@ -425,7 +427,14 @@
             }
         }
 
-        // Form Submission
+        document.getElementById('modal-delete-btn').addEventListener('click', async () => {
+            if (latestCreatedId) {
+                await removeRequest(latestCreatedId);
+                latestCreatedId = null;
+            }
+            closeModal();
+        });
+
         document.getElementById('booking-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const submitBtn = document.getElementById('submit-btn');
@@ -438,8 +447,11 @@
             const details = document.getElementById('job-description').value.trim();
             const dateStr = dateSelect.options[dateSelect.selectedIndex].textContent;
 
+            const newId = Date.now().toString();
+            latestCreatedId = newId;
+
             const newRequest = {
-                id: Date.now().toString(),
+                id: newId,
                 date: dateStr,
                 time: selectedTime,
                 name,
@@ -448,9 +460,8 @@
                 details
             };
 
-            // Email the owner via Formspree
             await sendEmailNotification({
-                _subject: `NEW Odd Job Request: ${dateStr} at ${selectedTime}`,
+                _subject: `NEW Odd Job Reservation: ${dateStr} at ${selectedTime}`,
                 status: "NEW BOOKING REQUEST",
                 date: dateStr,
                 time: selectedTime,
@@ -460,7 +471,6 @@
                 job: details
             });
 
-            // Save locally so the customer can remove/cancel it later
             const currentRequests = getSavedRequests();
             currentRequests.unshift(newRequest);
             saveRequests(currentRequests);
