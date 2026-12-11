@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lloyd Harbor Odd Jobs | Local Evening Help</title>
+    <!-- Tailwind CSS for modern design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Header / Navigation -->
+    <header class="bg-white border-b border-slate-100 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="bg-emerald-600 text-white p-2 rounded-lg">
+                    <i data-lucide="wrench" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight">Lloyd Harbor Odd Jobs</h1>
+                    <p class="text-xs text-emerald-600 font-medium">Local Helper • Mon, Thu, Fri @ 4:30 PM</p>
+                </div>
+            </div>
+            <a href="#schedule" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg font-semibold text-sm transition shadow-sm">
+                Book a Job
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="max-w-5xl mx-auto px-4 py-12 md:py-16">
+        <div class="bg-gradient-to-br from-emerald-900 to-slate-900 text-white rounded-2xl p-6 md:p-12 shadow-xl relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            <div class="relative z-10 max-w-2xl">
+                <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider inline-flex items-center gap-1.5 mb-4">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Available Mon, Thu, Fri at 4:30 PM
+                </span>
+                <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Need a Hand Around Your Lloyd Harbor Home?</h2>
+                <p class="text-slate-300 text-base md:text-lg mb-8 leading-relaxed">
+                    Reliable, local general labor and yard help available right in Lloyd Harbor after school/work hours. Hardworking, careful, and ready to tackle your tasks.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#schedule" class="bg-white text-emerald-950 hover:bg-slate-100 px-6 py-3 rounded-xl font-bold text-base transition flex items-center gap-2 shadow-lg">
+                        <i data-lucide="calendar" class="w-5 h-5 text-emerald-600"></i> View Available Slots
+                    </a>
+                    <a href="#services" class="border border-slate-500 hover:bg-white/10 px-6 py-3 rounded-xl font-semibold text-base transition flex items-center gap-2">
+                        See What I Do
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section id="services" class="max-w-5xl mx-auto px-4 py-10">
+        <div class="text-center mb-10">
+            <h3 class="text-2xl font-bold text-slate-950">How I Can Help You</h3>
+            <p class="text-slate-600 mt-2">Straightforward, hard-working outdoor & indoor help in Lloyd Harbor</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="bg-emerald-50 text-emerald-600 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                    <i data-lucide="leaf" class="w-6 h-6"></i>
+                </div>
+                <h4 class="font-bold text-lg mb-2">Yard Work & Leaf Raking</h4>
+                <p class="text-slate-600 text-sm">Raking leaves, yard debris cleanup, weeding, and seasonal outdoor maintenance.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="bg-emerald-50 text-emerald-600 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                    <i data-lucide="box" class="w-6 h-6"></i>
+                </div>
+                <h4 class="font-bold text-lg mb-2">Heavy Lifting & Hauling</h4>
+                <p class="text-slate-600 text-sm">Loading up junk, shifting heavy objects, carrying wood, and handling strenuous chores.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="bg-emerald-50 text-emerald-600 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                    <i data-lucide="trash-2" class="w-6 h-6"></i>
+                </div>
+                <h4 class="font-bold text-lg mb-2">Cleanouts & Disposal</h4>
+                <p class="text-slate-600 text-sm">Clearing out clutter from garages, sheds, attics, and basements for disposal.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="bg-emerald-50 text-emerald-600 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                </div>
+                <h4 class="font-bold text-lg mb-2">Gutter & Exterior Chores</h4>
+                <p class="text-slate-600 text-sm">Clearing low gutters, sweeping driveways, washing outdoor surfaces, and setting up gear.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="bg-emerald-50 text-emerald-600 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                    <i data-lucide="hammer" class="w-6 h-6"></i>
+                </div>
+                <h4 class="font-bold text-lg mb-2">General Labor & Odd Jobs</h4>
+                <p class="text-slate-600 text-sm">Any honest, miscellaneous hands-on help you need done around your home.</p>
+            </div>
+            <div class="bg-emerald-50 p-6 rounded-xl border border-emerald-200/60 flex flex-col justify-center">
+                <h4 class="font-bold text-lg text-emerald-950 mb-1">Looking for something else?</h4>
+                <p class="text-emerald-800 text-sm mb-4">If it's an odd job that doesn't fit these categories, just ask when booking!</p>
+                <a href="#schedule" class="text-emerald-700 font-semibold text-sm hover:underline inline-flex items-center gap-1">
+                    Check schedule now <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule & Booking Section -->
+    <section id="schedule" class="bg-slate-100 border-y border-slate-200 py-12">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-10">
+                <h3 class="text-2xl md:text-3xl font-bold text-slate-950">Schedule a Job</h3>
+                <p class="text-slate-600 mt-2">Pick an available Monday, Thursday, or Friday evening starting at 4:30 PM</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-12">
+                <!-- Day & Time Picker -->
+                <div class="p-6 md:p-8 md:col-span-5 border-b md:border-b-0 md:border-r border-slate-200 bg-slate-50/50">
+                    <h4 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="calendar" class="w-5 h-5 text-emerald-600"></i> 1. Choose Day & Time
+                    </h4>
+                    
+                    <div class="space-y-3">
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Select Available Date:</label>
+                        <select id="date-select" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                            <!-- Populated by JavaScript -->
+                        </select>
+                        <p class="text-xs text-slate-500">Only showing upcoming Mondays, Thursdays, and Fridays.</p>
+                    </div>
+
+                    <div class="mt-6">
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Select Start Time:</label>
+                        <div class="grid grid-cols-2 gap-2" id="time-slots">
+                            <button type="button" class="time-btn border-2 border-emerald-600 bg-emerald-50 text-emerald-950 font-bold py-3 px-3 rounded-xl text-center text-sm transition" data-time="4:30 PM">
+                                4:30 PM <span class="block text-[10px] text-emerald-700 font-normal">Available</span>
+                            </button>
+                            <button type="button" class="time-btn border border-slate-200 bg-white hover:border-slate-300 text-slate-800 font-medium py-3 px-3 rounded-xl text-center text-sm transition" data-time="5:30 PM">
+                                5:30 PM <span class="block text-[10px] text-slate-500 font-normal">Available</span>
+                            </button>
+                            <button type="button" class="time-btn border border-slate-200 bg-white hover:border-slate-300 text-slate-800 font-medium py-3 px-3 rounded-xl text-center text-sm transition" data-time="6:00 PM">
+                                6:00 PM <span class="block text-[10px] text-slate-500 font-normal">Available</span>
+                            </button>
+                            <button type="button" class="time-btn border border-slate-200 bg-white hover:border-slate-300 text-slate-800 font-medium py-3 px-3 rounded-xl text-center text-sm transition" data-time="Flexible (4:30+)">
+                                Flexible <span class="block text-[10px] text-slate-500 font-normal">After 4:30 PM</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 bg-emerald-50 border border-emerald-100 rounded-xl p-4 text-sm text-emerald-900">
+                        <div class="flex gap-2">
+                            <i data-lucide="info" class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="font-bold">Lloyd Harbor Area Only</p>
+                                <p class="text-emerald-800 text-xs mt-0.5">Serving Lloyd Harbor and surrounding Huntington North Shore properties.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Request Form -->
+                <div class="p-6 md:p-8 md:col-span-7">
+                    <h4 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-5 h-5 text-emerald-600"></i> 2. Job & Contact Details
+                    </h4>
+
+                    <form id="booking-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Your Name</label>
+                                <input type="text" required id="client-name" placeholder="John Doe" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Phone Number</label>
+                                <input type="tel" required id="client-phone" placeholder="(631) 555-0100" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Lloyd Harbor Address</label>
+                            <input type="text" required id="client-address" placeholder="e.g. 45 Lloyd Harbor Road" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Describe the Job</label>
+                            <textarea required id="job-description" rows="3" placeholder="e.g. Need raking and yard bag loading in the backyard, about 2 hours of work..." class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"></textarea>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="text-xs font-bold text-slate-900">Selected Reservation:</p>
+                                <p id="summary-text" class="text-sm text-emerald-700 font-semibold mt-0.5">Monday, Dec 14 at 4:30 PM</p>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-5 h-5"></i> Submit Booking Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 text-center shadow-2xl">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="check" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Request Sent!</h3>
+            <p class="text-slate-600 text-sm mb-6">Your job request for <span id="modal-date-time" class="font-bold text-emerald-700"></span> has been created.</p>
+            
+            <div class="space-y-2 mb-6">
+                <a id="text-link" href="#" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm inline-flex items-center justify-center gap-2 transition">
+                    <i data-lucide="message-square" class="w-4 h-4"></i> Send via Text Message
+                </a>
+                <button onclick="closeModal()" class="w-full border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center gap-2 mb-4 text-white">
+                <i data-lucide="wrench" class="w-5 h-5 text-emerald-400"></i>
+                <span class="font-bold text-lg">Lloyd Harbor Odd Jobs</span>
+            </div>
+            <p class="text-sm max-w-md mx-auto mb-6">Local helper providing hands-on labor on Mondays, Thursdays, and Fridays starting at 4:30 PM.</p>
+            <div class="border-t border-slate-800 pt-6 text-xs">
+                &copy; 2026 Lloyd Harbor Odd Jobs. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Populate Dates for next 3 weeks (Mondays, Thursdays, Fridays only)
+        const dateSelect = document.getElementById('date-select');
+        const summaryText = document.getElementById('summary-text');
+        let selectedTime = "4:30 PM";
+
+        function populateDates() {
+            const daysToInclude = [1, 4, 5]; // 1 = Monday, 4 = Thursday, 5 = Friday
+            const options = [];
+            let current = new Date();
+            
+            for (let i = 0; i < 21; i++) {
+                let date = new Date();
+                date.setDate(current.getDate() + i);
+                if (daysToInclude.includes(date.getDay())) {
+                    const formattedValue = date.toISOString().split('T')[0];
+                    const label = date.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+                    options.push({ value: formattedValue, label: label });
+                }
+            }
+
+            options.forEach((opt, idx) => {
+                const el = document.createElement('option');
+                el.value = opt.value;
+                el.textContent = opt.label;
+                if (idx === 0) el.selected = true;
+                dateSelect.appendChild(el);
+            });
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const selectedDateLabel = dateSelect.options[dateSelect.selectedIndex]?.textContent || "";
+            summaryText.textContent = `${selectedDateLabel} at ${selectedTime}`;
+        }
+
+        // Time button selection
+        document.querySelectorAll('.time-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.time-btn').forEach(b => {
+                    b.classList.remove('border-emerald-600', 'bg-emerald-50', 'text-emerald-950', 'font-bold');
+                    b.classList.add('border-slate-200', 'bg-white', 'text-slate-800', 'font-medium');
+                    const label = b.querySelector('span');
+                    if (label) label.classList.replace('text-emerald-700', 'text-slate-505');
+                });
+                
+                const target = e.currentTarget;
+                target.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-950', 'font-bold');
+                target.classList.remove('border-slate-200', 'bg-white', 'text-slate-800', 'font-medium');
+                const label = target.querySelector('span');
+                if (label) label.classList.add('text-emerald-700');
+
+                selectedTime = target.getAttribute('data-time');
+                updateSummary();
+            });
+        });
+
+        dateSelect.addEventListener('change', updateSummary);
+
+        // Form Submission
+        document.getElementById('booking-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('client-name').value;
+            const phone = document.getElementById('client-phone').value;
+            const address = document.getElementById('client-address').value;
+            const details = document.getElementById('job-description').value;
+            const dateStr = dateSelect.options[dateSelect.selectedIndex].textContent;
+
+            const textMessage = `Hi! I'd like to book an odd job on ${dateStr} at ${selectedTime}.\n\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\nJob: ${details}`;
+            
+            // Set up text link (SMS) - change phone number below to yours if needed
+            const myPhoneNumber = "6315550148"; // Put your real number here
+            document.getElementById('text-link').href = `sms:${myPhoneNumber}?body=${encodeURIComponent(textMessage)}`;
+            document.getElementById('modal-date-time').textContent = `${dateStr} @ ${selectedTime}`;
+
+            document.getElementById('success-modal').classList.remove('hidden');
+        });
+
+        function closeModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+            document.getElementById('booking-form').reset();
+            updateSummary();
+        }
+
+        populateDates();
+    </script>
+</body>
+</html>
