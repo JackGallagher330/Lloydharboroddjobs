@@ -2,8 +2,8 @@
   IMPORTANT: Add your Supabase project URL and anon/publishable key below.
   Do not put a Supabase service-role key in browser code.
 */
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://lvfoigphqwpqoapsbksf.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_ipxiB_2Q53-FDnLUPNwh6A_HQtcpazC";
 const FORMSPREE_ENDPOINT = "https://formspree.io/mvkrkwdr";
 const LOCAL_REQUESTS_KEY = "lh_odd_jobs_my_reservations_v3";
 const TIMES = ["4:30 PM", "5:00 PM", "5:30 PM", "Flexible (4:30–6:00 PM)"];
