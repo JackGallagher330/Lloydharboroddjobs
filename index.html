@@ -1,717 +1,111 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lloyd Harbor Odd Jobs | Local Evening Help</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://unpkg.com/lucide@latest"></script>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-body {font-family:'Inter',sans-serif;}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lloyd Harbor Odd Jobs | Local Evening Help</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="bg-slate-50 text-slate-800">
-
-<header class="bg-white border-b sticky top-0 z-50">
-<div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
-<div class="flex items-center gap-2">
-<div class="bg-emerald-600 text-white p-2 rounded-lg">
-<i data-lucide="wrench"></i>
-</div>
-<div>
-<h1 class="font-bold text-lg">Lloyd Harbor Odd Jobs</h1>
-<p class="text-xs text-emerald-600 font-medium">Local Helper • Mon, Thu, Fri (4:30 PM – 6:00 PM)</p>
-</div>
-</div>
-<a href="#schedule" class="bg-emerald-600 text-white px-4 py-2 rounded-lg font-semibold text-sm">Book a Job</a>
-</div>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#"><span class="brand-icon">⚒</span><span><strong>Lloyd Harbor Odd Jobs</strong><small>Local Helper · Mon, Thu, Fri · 4:30–6:00 PM</small></span></a>
+    <a class="button button-small" href="#schedule">Book a Job</a>
+  </div>
 </header>
 
-<section class="max-w-5xl mx-auto px-4 py-12">
-<div class="bg-gradient-to-br from-emerald-900 to-slate-900 text-white rounded-2xl p-6 md:p-12 shadow-xl">
-<span class="text-emerald-300 text-xs font-bold uppercase">Available Mon, Thu, Fri • 4:30 PM – 6:00 PM</span>
-<h2 class="text-3xl md:text-5xl font-extrabold mt-4 mb-4">Need a Hand Around Your Lloyd Harbor Home?</h2>
-<p class="text-slate-300 text-lg mb-8">Reliable, local general labor and yard help available right in Lloyd Harbor from 4:30 PM to 6:00 PM. Hardworking, careful, and ready to tackle your tasks.</p>
-<div class="flex flex-wrap gap-4">
-<a href="#schedule" class="bg-white text-emerald-950 px-6 py-3 rounded-xl font-bold">View Available Slots</a>
-<a href="#services" class="border border-slate-500 px-6 py-3 rounded-xl">See What I Do</a>
-</div>
-</div>
-</section>
+<main>
+  <section class="wrap hero">
+    <div class="hero-panel">
+      <p class="eyebrow">Available Monday, Thursday & Friday · 4:30–6:00 PM</p>
+      <h1>Need a Hand Around Your Lloyd Harbor Home?</h1>
+      <p>Reliable, local general labor and yard help. Hardworking, careful, and ready to tackle your tasks.</p>
+      <div class="button-row">
+        <a class="button button-light" href="#schedule">View Available Slots</a>
+        <a class="button button-outline" href="#services">See What I Do</a>
+        <a class="button button-outline" href="portfolio.html">View My Work</a>
+      </div>
+    </div>
+  </section>
 
-<section id="services" class="max-w-5xl mx-auto px-4 py-10">
-<div class="text-center mb-10">
-<h3 class="text-2xl font-bold text-slate-950">How I Can Help You</h3>
-<p class="text-slate-600 mt-2">Straightforward, hard-working outdoor & indoor help in Lloyd Harbor</p>
-</div>
+  <section id="services" class="wrap section">
+    <div class="section-heading">
+      <h2>How I Can Help You</h2>
+      <p>Practical indoor and outdoor help in Lloyd Harbor.</p>
+    </div>
+    <div class="service-grid">
+      <article class="service-card"><span class="service-icon">🌿</span><h3>Yard Work & Leaf Raking</h3><p>Raking leaves, yard debris cleanup, weeding, and seasonal outdoor maintenance.</p></article>
+      <article class="service-card"><span class="service-icon">🪵</span><h3>Yard Cleanup & Firewood</h3><p>Bagging yard waste, clearing branches, stacking firewood, and outdoor tidying.</p></article>
+      <article class="service-card"><span class="service-icon">🧹</span><h3>Cleanouts & Organizing</h3><p>Clearing clutter and organizing garages, sheds, attics, and basements.</p></article>
+      <article class="service-card"><span class="service-icon">✨</span><h3>Exterior Chores</h3><p>Sweeping driveways and walkways, tidying patios, and setting up outdoor gear.</p></article>
+      <article class="service-card"><span class="service-icon">🔨</span><h3>General Labor & Odd Jobs</h3><p>Honest, miscellaneous hands-on help around your home.</p></article>
+      <article class="service-card service-highlight"><h3>Looking for something else?</h3><p>If it is an odd job that does not fit these categories, just ask when booking.</p><a href="#schedule">Check the schedule →</a></article>
+    </div>
+  </section>
 
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  <section id="schedule" class="schedule-section">
+    <div class="wrap">
+      <div class="section-heading">
+        <h2>Schedule a Job</h2>
+        <p>Choose an available Monday, Thursday, or Friday. Booked times are removed for all visitors.</p>
+      </div>
+      <div class="booking-layout">
+        <section class="booking-panel date-panel">
+          <h3>1. Choose Day & Time</h3>
+          <label for="date-select">Select an available date (through March 2027)</label>
+          <select id="date-select"></select>
+          <p class="hint">Available days: Monday, Thursday, and Friday.</p>
+          <label class="time-label">Select a start time</label>
+          <div id="time-slots" class="time-grid">
+            <button type="button" class="time-btn selected" data-time="4:30 PM">4:30 PM <small>90-minute window</small></button>
+            <button type="button" class="time-btn" data-time="5:00 PM">5:00 PM <small>60-minute window</small></button>
+            <button type="button" class="time-btn" data-time="5:30 PM">5:30 PM <small>30-minute window</small></button>
+            <button type="button" class="time-btn" data-time="Flexible (4:30–6:00 PM)">Flexible <small>4:30–6:00 PM</small></button>
+          </div>
+          <p class="notice"><strong>Lloyd Harbor Area Only</strong><br>All work finishes by 6:00 PM.</p>
+          <p id="availability-status" class="hint" role="status" aria-live="polite"></p>
+        </section>
 
-<div class="bg-white p-6 rounded-xl border shadow-sm">
-<i data-lucide="leaf" class="text-emerald-600 w-8 h-8 mb-4"></i>
-<h4 class="font-bold text-lg mb-2">Yard Work & Leaf Raking</h4>
-<p class="text-slate-600 text-sm">Raking leaves, yard debris cleanup, weeding, and seasonal outdoor maintenance.</p>
-</div>
+        <section class="booking-panel">
+          <h3>2. Job & Contact Details</h3>
+          <form id="booking-form">
+            <div class="form-grid">
+              <div><label for="client-name">Your name</label><input id="client-name" required autocomplete="name" placeholder="John Doe"></div>
+              <div><label for="client-phone">Phone number</label><input id="client-phone" type="tel" required autocomplete="tel" placeholder="(631) 555-0100"></div>
+            </div>
+            <label for="client-address">Lloyd Harbor address</label>
+            <input id="client-address" required autocomplete="street-address" placeholder="45 Lloyd Harbor Road">
+            <label for="job-description">Describe the job</label>
+            <textarea id="job-description" rows="3" required placeholder="Describe what you need help with..."></textarea>
+            <div class="summary-box"><strong>Selected reservation</strong><p id="summary-text"></p></div>
+            <button id="submit-btn" class="button button-full" type="submit">Submit Booking Request</button>
+            <p id="booking-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
 
-<div class="bg-white p-6 rounded-xl border shadow-sm">
-<i data-lucide="trees" class="text-emerald-600 w-8 h-8 mb-4"></i>
-<h4 class="font-bold text-lg mb-2">Yard Cleanup & Firewood</h4>
-<p class="text-slate-600 text-sm">Bagging yard waste, clearing branches, stacking firewood, and outdoor tidying.</p>
-</div>
+      <section class="requests-panel">
+        <h3>Your Scheduled Reservations</h3>
+        <p class="hint">Reservations made on this device appear here. Use the cancel button to release a time.</p>
+        <div id="requests-list"><p class="hint">No reservations on this device yet.</p></div>
+      </section>
+    </div>
+  </section>
+</main>
 
-<div class="bg-white p-6 rounded-xl border shadow-sm">
-<i data-lucide="trash-2" class="text-emerald-600 w-8 h-8 mb-4"></i>
-<h4 class="font-bold text-lg mb-2">Cleanouts & Organizing</h4>
-<p class="text-slate-600 text-sm">Clearing out clutter and organizing garages, sheds, attics, and basements.</p>
-</div>
-
-<div class="bg-white p-6 rounded-xl border shadow-sm">
-<i data-lucide="sparkles" class="text-emerald-600 w-8 h-8 mb-4"></i>
-<h4 class="font-bold text-lg mb-2">Exterior Chores</h4>
-<p class="text-slate-600 text-sm">Sweeping driveways and walkways, tidying patios, and setting up outdoor gear.</p>
-</div>
-
-<div class="bg-white p-6 rounded-xl border shadow-sm">
-<i data-lucide="hammer" class="text-emerald-600 w-8 h-8 mb-4"></i>
-<h4 class="font-bold text-lg mb-2">General Labor & Odd Jobs</h4>
-<p class="text-slate-600 text-sm">Any honest, miscellaneous hands-on help you need done around your home.</p>
-</div>
-
-<div class="bg-emerald-50 p-6 rounded-xl border border-emerald-200">
-<h4 class="font-bold text-lg text-emerald-950 mb-2">Looking for something else?</h4>
-<p class="text-emerald-800 text-sm mb-4">If it's an odd job that doesn't fit these categories, just ask when booking!</p>
-<a href="#schedule" class="text-emerald-700 font-semibold text-sm">Check schedule now →</a>
-</div>
-
-</div>
-</section>
-<!-- SCHEDULE & BOOKING SECTION -->
-
-<section id="schedule" class="bg-slate-100 border-y border-slate-200 py-12">
-<div class="max-w-5xl mx-auto px-4">
-
-<div class="text-center mb-10">
-<h3 class="text-2xl md:text-3xl font-bold text-slate-950">Schedule a Job</h3>
-<p class="text-slate-600 mt-2">Pick an available Monday, Thursday, or Friday between 4:30 PM and 6:00 PM</p>
-</div>
-
-<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-12">
-
-<!-- DATE AND TIME -->
-
-<div class="p-6 md:p-8 md:col-span-5 border-b md:border-b-0 md:border-r border-slate-200 bg-slate-50">
-
-<h4 class="font-bold text-slate-900 mb-4">1. Choose Day & Time</h4>
-
-<label class="block text-sm font-semibold mb-2">Select Available Date (Through March 2027):</label>
-
-<select id="date-select" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-slate-800 font-medium"></select>
-
-<p class="text-xs text-slate-500 mt-2">All Mondays, Thursdays, and Fridays available through March 31, 2027.</p>
-
-<div class="mt-6">
-<label class="block text-sm font-semibold mb-2">Select Start Time (No jobs after 6:00 PM):</label>
-
-<div class="grid grid-cols-2 gap-2" id="time-slots">
-
-<button type="button" class="time-btn border-2 border-emerald-600 bg-emerald-50 text-emerald-950 font-bold py-3 px-3 rounded-xl text-sm" data-time="4:30 PM">
-4:30 PM
-<span class="block text-xs font-normal">90 min window</span>
-</button>
-
-<button type="button" class="time-btn border border-slate-200 bg-white py-3 px-3 rounded-xl text-sm" data-time="5:00 PM">
-5:00 PM
-<span class="block text-xs text-slate-500">60 min window</span>
-</button>
-
-<button type="button" class="time-btn border border-slate-200 bg-white py-3 px-3 rounded-xl text-sm" data-time="5:30 PM">
-5:30 PM
-<span class="block text-xs text-slate-500">Quick 30 min job</span>
-</button>
-
-<button type="button" class="time-btn border border-slate-200 bg-white py-3 px-3 rounded-xl text-sm" data-time="Flexible (4:30–6:00 PM)">
-Flexible
-<span class="block text-xs text-slate-500">4:30–6:00 PM</span>
-</button>
-
-</div>
+<div id="success-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <h2 id="modal-title">Reservation Sent</h2>
+    <p>Your request for <strong id="modal-date-time"></strong> has been recorded.</p>
+    <a id="text-link" class="button button-full" href="#">Send via Text Message</a>
+    <button id="modal-delete-btn" class="button button-danger button-full" type="button">Cancel This Reservation</button>
+    <button id="modal-done-btn" class="button button-secondary button-full" type="button">Done</button>
+  </div>
 </div>
 
-<div class="mt-6 bg-emerald-50 border border-emerald-100 rounded-xl p-4">
-<p class="font-bold text-emerald-950 text-sm">Lloyd Harbor Area Only</p>
-<p class="text-emerald-800 text-xs mt-1">Serving Lloyd Harbor properties. All work finishes by 6:00 PM sharp.</p>
-</div>
-
-</div>
-
-<!-- CUSTOMER INFORMATION -->
-
-<div class="p-6 md:p-8 md:col-span-7">
-
-<h4 class="font-bold text-slate-900 mb-4">2. Job & Contact Details</h4>
-
-<form id="booking-form" class="space-y-4">
-
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
-<div>
-<label class="block text-xs font-bold text-slate-600 uppercase mb-1">Your Name</label>
-<input type="text" required id="client-name" placeholder="John Doe" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-sm">
-</div>
-
-<div>
-<label class="block text-xs font-bold text-slate-600 uppercase mb-1">Phone Number</label>
-<input type="tel" required id="client-phone" placeholder="(631) 555-0100" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-sm">
-</div>
-
-</div>
-
-<div>
-<label class="block text-xs font-bold text-slate-600 uppercase mb-1">Lloyd Harbor Address</label>
-<input type="text" required id="client-address" placeholder="e.g. 45 Lloyd Harbor Road" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-sm">
-</div>
-
-<div>
-<label class="block text-xs font-bold text-slate-600 uppercase mb-1">Describe the Job</label>
-<textarea required id="job-description" rows="3" placeholder="Describe what you need help with..." class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-sm"></textarea>
-</div>
-
-<div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
-<p class="text-xs font-bold text-slate-900">Selected Reservation:</p>
-<p id="summary-text" class="text-sm text-emerald-700 font-semibold mt-1"></p>
-</div>
-
-<button type="submit" id="submit-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-xl shadow-md">
-Submit Booking Request
-</button>
-
-<p id="booking-status" class="text-sm text-center" role="status" aria-live="polite"></p>
-
-</form>
-</div>
-</div>
-
-<!-- SAVED RESERVATIONS -->
-
-<div id="my-requests-section" class="mt-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-
-<h4 class="font-bold text-slate-900 mb-2">Your Scheduled Reservations</h4>
-
-<p class="text-xs text-slate-500 mb-4">Need to cancel? Delete a reservation below to send a cancellation notification.</p>
-
-<div id="requests-list" class="space-y-3">
-<p class="text-sm text-slate-400 italic">No reservations submitted on this device yet.</p>
-</div>
-
-</div>
-
-</div>
-</section>
-
-<!-- SUCCESS MODAL -->
-
-<div id="success-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-
-<div class="bg-white rounded-2xl max-w-md w-full p-6 text-center shadow-2xl">
-
-<div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
-<i data-lucide="check" class="w-8 h-8"></i>
-</div>
-
-<h3 class="text-xl font-bold text-slate-900 mb-2">Reservation Sent!</h3>
-
-<p class="text-slate-600 text-sm mb-6">
-Your job request for <span id="modal-date-time" class="font-bold text-emerald-700"></span> has been recorded.
-</p>
-
-<div class="space-y-2">
-
-<a id="text-link" href="#" class="w-full bg-emerald-600 text-white font-bold py-3 px-4 rounded-xl text-sm inline-flex items-center justify-center">
-Send via Text Message
-</a>
-
-<button type="button" id="modal-delete-btn" class="w-full bg-red-50 text-red-700 border border-red-200 font-semibold py-3 px-4 rounded-xl text-sm">
-Delete This Reservation
-</button>
-
-<button type="button" id="modal-done-btn" class="w-full border border-slate-200 text-slate-700 font-semibold py-3 px-4 rounded-xl text-sm">
-Done
-</button>
-
-</div>
-</div>
-</div>
-
-<!-- FOOTER -->
-
-<footer class="bg-slate-900 text-slate-400 py-12">
-<div class="max-w-5xl mx-auto px-4 text-center">
-
-<div class="flex items-center justify-center gap-2 mb-4 text-white">
-<i data-lucide="wrench" class="w-5 h-5 text-emerald-400"></i>
-<span class="font-bold text-lg">Lloyd Harbor Odd Jobs</span>
-</div>
-
-<p class="text-sm max-w-md mx-auto mb-6">
-Local helper providing hands-on labor on Mondays, Thursdays, and Fridays from 4:30 PM to 6:00 PM.
-</p>
-
-<div class="border-t border-slate-800 pt-6 text-xs">
-&copy; 2026–2027 Lloyd Harbor Odd Jobs. All rights reserved.
-</div>
-
-</div>
-</footer>
-<script>
-const FORMSPREE_ENDPOINT = "https://formspree.io/mvkrkwdr";
-
-const dateSelect = document.getElementById("date-select");
-const summaryText = document.getElementById("summary-text");
-const STORAGE_KEY = "lh_odd_jobs_reservations_v2";
-
-let selectedTime = "4:30 PM";
-let latestCreatedId = null;
-
-if (window.lucide) {
-    lucide.createIcons();
-}
-
-// GENERATE AVAILABLE DATES
-
-function populateDates() {
-    const daysToInclude = [1, 4, 5];
-
-    let cursor = new Date();
-    cursor.setHours(0, 0, 0, 0);
-
-    const endDate = new Date(2027, 2, 31);
-
-    dateSelect.innerHTML = "";
-
-    while (cursor <= endDate) {
-        if (daysToInclude.includes(cursor.getDay())) {
-
-            const yyyy = cursor.getFullYear();
-            const mm = String(cursor.getMonth() + 1).padStart(2, "0");
-            const dd = String(cursor.getDate()).padStart(2, "0");
-
-            const label = cursor.toLocaleDateString("en-US", {
-                weekday: "long",
-                month: "short",
-                day: "numeric",
-                year: "numeric"
-            });
-
-            const option = document.createElement("option");
-
-            option.value = `${yyyy}-${mm}-${dd}`;
-            option.textContent = label;
-
-            dateSelect.appendChild(option);
-        }
-
-        cursor.setDate(cursor.getDate() + 1);
-    }
-
-    updateSummary();
-}
-
-// UPDATE BOOKING SUMMARY
-
-function updateSummary() {
-    const selectedDate =
-        dateSelect.options[dateSelect.selectedIndex]?.textContent || "";
-
-    summaryText.textContent =
-        `${selectedDate} at ${selectedTime}`;
-}
-
-// TIME BUTTONS
-
-document.querySelectorAll(".time-btn").forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        document.querySelectorAll(".time-btn").forEach(btn => {
-            btn.classList.remove(
-                "border-2",
-                "border-emerald-600",
-                "bg-emerald-50",
-                "text-emerald-950",
-                "font-bold"
-            );
-
-            btn.classList.add(
-                "border",
-                "border-slate-200",
-                "bg-white"
-            );
-        });
-
-        button.classList.remove(
-            "border",
-            "border-slate-200",
-            "bg-white"
-        );
-
-        button.classList.add(
-            "border-2",
-            "border-emerald-600",
-            "bg-emerald-50",
-            "text-emerald-950",
-            "font-bold"
-        );
-
-        selectedTime = button.dataset.time;
-
-        updateSummary();
-    });
-
-});
-
-dateSelect.addEventListener("change", updateSummary);
-
-// LOCAL RESERVATION STORAGE
-
-function getSavedRequests() {
-    try {
-        return JSON.parse(
-            localStorage.getItem(STORAGE_KEY)
-        ) || [];
-    } catch {
-        return [];
-    }
-}
-
-function saveRequests(list) {
-    localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(list)
-    );
-
-    renderRequests();
-}
-
-// EMAIL NOTIFICATIONS THROUGH FORMSPREE
-
-async function sendEmailNotification(payload) {
-
-    try {
-
-        const response = await fetch(FORMSPREE_ENDPOINT, {
-            method: "POST",
-
-            headers: {
-                "Accept": "application/json",
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify(payload)
-        });
-
-        return response.ok;
-
-    } catch (error) {
-
-        console.error("Email notification failed:", error);
-
-        return false;
-    }
-}
-
-// DISPLAY SAVED RESERVATIONS
-
-function renderRequests() {
-
-    const list = getSavedRequests();
-
-    const container =
-        document.getElementById("requests-list");
-
-    container.innerHTML = "";
-
-    if (list.length === 0) {
-
-        container.innerHTML =
-            '<p class="text-sm text-slate-400 italic">No reservations submitted on this device yet.</p>';
-
-        return;
-    }
-
-    list.forEach(request => {
-
-        const card = document.createElement("div");
-
-        card.className =
-            "border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50";
-
-        const info = document.createElement("div");
-
-        const heading = document.createElement("p");
-        heading.className = "font-bold text-sm text-slate-900";
-        heading.textContent =
-            `${request.date} at ${request.time}`;
-
-        const customer = document.createElement("p");
-        customer.className = "text-xs text-slate-600 mt-1";
-        customer.textContent =
-            `${request.name} • ${request.address}`;
-
-        const details = document.createElement("p");
-        details.className = "text-xs text-slate-500 mt-1";
-        details.textContent = request.details;
-
-        info.append(heading, customer, details);
-
-        const deleteButton = document.createElement("button");
-
-        deleteButton.type = "button";
-
-        deleteButton.className =
-            "bg-red-50 text-red-700 border border-red-200 font-semibold text-xs px-3 py-2 rounded-lg";
-
-        deleteButton.textContent = "Delete Reservation";
-
-        deleteButton.addEventListener("click", () => {
-            removeRequest(request.id);
-        });
-
-        card.append(info, deleteButton);
-
-        container.appendChild(card);
-    });
-}
-
-// DELETE / CANCEL RESERVATION
-
-async function removeRequest(id) {
-
-    const list = getSavedRequests();
-
-    const target = list.find(item => item.id === id);
-
-    if (!target) return;
-
-    const updated = list.filter(item => item.id !== id);
-
-    saveRequests(updated);
-
-    await sendEmailNotification({
-
-        _subject:
-            `CANCELED Reservation: ${target.date} at ${target.time}`,
-
-        status: "DELETED / CANCELED BY CLIENT",
-
-        date: target.date,
-        time: target.time,
-        name: target.name,
-        phone: target.phone,
-        address: target.address,
-        job: target.details
-
-    });
-
-    if (latestCreatedId === id) {
-        latestCreatedId = null;
-    }
-}
-
-// MODAL DELETE BUTTON
-
-document.getElementById("modal-delete-btn")
-.addEventListener("click", async () => {
-
-    if (latestCreatedId) {
-        await removeRequest(latestCreatedId);
-        latestCreatedId = null;
-    }
-
-    closeModal();
-});
-
-// BOOKING FORM SUBMISSION
-
-document.getElementById("booking-form")
-.addEventListener("submit", async event => {
-
-    event.preventDefault();
-
-    const submitButton =
-        document.getElementById("submit-btn");
-
-    const status =
-        document.getElementById("booking-status");
-
-    submitButton.disabled = true;
-    submitButton.textContent = "Sending Request...";
-
-    status.textContent = "";
-
-    const name =
-        document.getElementById("client-name").value.trim();
-
-    const phone =
-        document.getElementById("client-phone").value.trim();
-
-    const address =
-        document.getElementById("client-address").value.trim();
-
-    const details =
-        document.getElementById("job-description").value.trim();
-
-    const dateStr =
-        dateSelect.options[dateSelect.selectedIndex].textContent;
-
-    const newId =
-        Date.now().toString();
-
-    const newRequest = {
-        id: newId,
-        date: dateStr,
-        time: selectedTime,
-        name,
-        phone,
-        address,
-        details
-    };
-
-    try {
-
-        const emailSent = await sendEmailNotification({
-
-            _subject:
-                `NEW Odd Job Reservation: ${dateStr} at ${selectedTime}`,
-
-            status: "NEW BOOKING REQUEST",
-
-            date: dateStr,
-            time: selectedTime,
-            name,
-            phone,
-            address,
-            job: details
-
-        });
-
-        if (!emailSent) {
-
-            status.textContent =
-                "We couldn't send your request. Please try again.";
-
-            status.className =
-                "text-sm text-center text-red-600";
-
-            return;
-        }
-
-        // SAVE ONLY AFTER SUCCESSFUL EMAIL SUBMISSION
-
-        latestCreatedId = newId;
-
-        const currentRequests = getSavedRequests();
-
-        currentRequests.unshift(newRequest);
-
-        saveRequests(currentRequests);
-
-        // PREPARE TEXT MESSAGE
-
-        const textMessage =
-            `Hi! I'd like to book an odd job on ${dateStr} at ${selectedTime} (wrapping up by 6:00 PM).\n\n` +
-            `Name: ${name}\n` +
-            `Phone: ${phone}\n` +
-            `Address: ${address}\n` +
-            `Job: ${details}`;
-
-        document.getElementById("text-link").href =
-            `sms:?body=${encodeURIComponent(textMessage)}`;
-
-        document.getElementById("modal-date-time").textContent =
-            `${dateStr} @ ${selectedTime}`;
-
-        const modal =
-            document.getElementById("success-modal");
-
-        modal.classList.remove("hidden");
-        modal.classList.add("flex");
-
-        status.textContent = "";
-
-    } finally {
-
-        submitButton.disabled = false;
-
-        submitButton.textContent =
-            "Submit Booking Request";
-    }
-
-});
-
-// CLOSE SUCCESS MODAL
-
-function closeModal() {
-
-    const modal =
-        document.getElementById("success-modal");
-
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-
-    document.getElementById("booking-form").reset();
-
-    selectedTime = "4:30 PM";
-
-    document.querySelectorAll(".time-btn").forEach((button, index) => {
-
-        button.classList.remove(
-            "border-2",
-            "border-emerald-600",
-            "bg-emerald-50",
-            "text-emerald-950",
-            "font-bold"
-        );
-
-        button.classList.add(
-            "border",
-            "border-slate-200",
-            "bg-white"
-        );
-
-        if (index === 0) {
-
-            button.classList.remove(
-                "border",
-                "border-slate-200",
-                "bg-white"
-            );
-
-            button.classList.add(
-                "border-2",
-                "border-emerald-600",
-                "bg-emerald-50",
-                "text-emerald-950",
-                "font-bold"
-            );
-        }
-    });
-
-    updateSummary();
-}
-
-document.getElementById("modal-done-btn")
-.addEventListener("click", closeModal);
-
-// INITIALIZE WEBSITE
-
-populateDates();
-renderRequests();
-
-if (window.lucide) {
-    lucide.createIcons();
-}
-</script>
-
+<footer><div class="wrap footer-inner"><strong>Lloyd Harbor Odd Jobs</strong><p>Local evening help in Lloyd Harbor · Monday, Thursday & Friday · 4:30–6:00 PM</p><small>© 2026–2027 Lloyd Harbor Odd Jobs. All rights reserved.</small></div></footer>
 </body>
 </html>
